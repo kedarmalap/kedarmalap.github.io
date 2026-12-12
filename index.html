@@ -40,7 +40,7 @@
   .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:13px var(--mono);padding:8px 12px;border-radius:8px;cursor:pointer}
 
   /* hero */
-  .hero{padding:96px 0 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .hero{padding:80px 0 72px;display:grid;grid-template-columns:1.05fr .95fr;gap:56px;align-items:center}
   .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;color:var(--muted)}
   .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(198,242,106,.6);animation:pulse 2.4s infinite}
   @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(198,242,106,0)}100%{box-shadow:0 0 0 0 rgba(198,242,106,0)}}
@@ -55,6 +55,12 @@
   .btn-ghost{border:1px solid var(--line)}
   .btn-ghost:hover{background:var(--bg-2)}
 
+  .visual{position:relative;padding:0 0 150px 48px}
+  .photo{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--line);aspect-ratio:4/5;background:#1c1e1c}
+  .photo::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,rgba(15,18,13,.55),transparent 45%)}
+  .photo img{width:100%;height:100%;object-fit:cover;display:block}
+  .visual .code{position:absolute;left:0;bottom:0;width:min(320px,78%);font-size:11.5px;line-height:1.7}
+  .visual .code pre{padding:16px 18px}
   .code{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.85;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
   .code-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
   .code-top i{width:10px;height:10px;border-radius:50%;background:#2f362a}
@@ -133,7 +139,7 @@
   /* responsive */
   @media (max-width:900px){
     .hero{grid-template-columns:1fr;padding:64px 0}
-    .code{transform:none}
+    .visual{max-width:420px;width:100%;margin:0 auto;padding:0 0 130px 24px}
     .stats{grid-template-columns:repeat(2,1fr)}
     .stat:nth-child(3){border-left:none;padding-left:0}
     .stat:nth-child(n+3){border-top:1px solid var(--line)}
@@ -178,12 +184,14 @@
         <div class="cta">
           <a class="btn btn-primary" href="mailto:kedar.malap.06@gmail.com">Get in touch →</a>
           <a class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn</a>
+          <a class="btn btn-ghost" href="https://github.com/kmalap05" target="_blank" rel="noopener">GitHub</a>
         </div>
       </div>
-      <div class="code reveal" aria-hidden="true">
+      <div class="visual reveal">
+        <figure class="photo"><img src="photo.jpeg" alt="Kedar Malap, Shopify developer" width="800" height="1000"></figure>
+      <div class="code" aria-hidden="true">
         <div class="code-top"><i></i><i></i><i></i><span>sections/developer.liquid</span></div>
-<pre><span class="t-com">{%- comment -%} about me {%- endcomment -%}</span>
-<span class="t-tag">{%- assign</span> <span class="t-key">dev</span> <span class="t-op">=</span> <span class="t-str">'Kedar Malap'</span> <span class="t-tag">-%}</span>
+<pre><span class="t-tag">{%- assign</span> <span class="t-key">dev</span> <span class="t-op">=</span> <span class="t-str">'Kedar Malap'</span> <span class="t-tag">-%}</span>
 
 <span class="t-tag">{%- for</span> <span class="t-key">store</span> <span class="t-tag">in</span> <span class="t-key">clients</span> <span class="t-tag">-%}</span>
   <span class="t-tag">{%- render</span> <span class="t-str">'storefront'</span>,
@@ -194,6 +202,7 @@
 <span class="t-tag">{%- endfor -%}</span>
 
 <span class="t-op">{{</span> <span class="t-str">'Let\'s build'</span> <span class="t-op">|</span> <span class="t-key">upcase</span> <span class="t-op">}}</span><span class="caret"></span></pre>
+      </div>
       </div>
     </div>
 
@@ -375,7 +384,7 @@
       <a class="mail" href="mailto:kedar.malap.06@gmail.com">kedar.malap.06@gmail.com</a>
       <div class="socials">
         <a class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn ↗</a>
-        <!-- Add your GitHub: <a class="btn btn-ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub ↗</a> -->
+        <a class="btn btn-ghost" href="https://github.com/kmalap05" target="_blank" rel="noopener">GitHub ↗</a>
       </div>
     </section>
   </div>

@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Kedar Malap — Shopify Developer</title>
+<meta name="description" content="Kedar Malap is a Shopify developer building fast, scalable Shopify and Shopify Plus storefronts, custom apps, Functions and integrations.">
+<meta property="og:title" content="Kedar Malap — Shopify Developer">
+<meta property="og:description" content="Shopify & Shopify Plus storefronts, Functions, App Extensions and API integrations.">
+<meta property="og:type" content="website">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2311140f'/><text x='50%25' y='56%25' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23c6f26a' text-anchor='middle' dominant-baseline='middle'>km</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400&family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0f120d; --bg-2:#161a13; --line:#2a3024; --ink:#ecefe6; --muted:#9aa391;
+    --accent:#c6f26a; --accent-ink:#11140f; --warm:#f2b46a;
+    --serif:"Fraunces", Georgia, serif; --sans:"IBM Plex Sans", system-ui, sans-serif; --mono:"IBM Plex Mono", ui-monospace, monospace;
+    --max:1120px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html{scroll-behavior:smooth}
+  body{background:var(--bg);color:var(--ink);font:17px/1.65 var(--sans);-webkit-font-smoothing:antialiased}
+  a{color:inherit}
+  ::selection{background:var(--accent);color:var(--accent-ink)}
+  .wrap{max-width:var(--max);margin:0 auto;padding:0 28px}
+  .mono{font-family:var(--mono);font-size:13px;letter-spacing:.04em}
+  .label{font-family:var(--mono);font-size:12px;letter-spacing:.14em;text-transform:uppercase;color:var(--accent)}
+
+  /* nav */
+  header{position:sticky;top:0;z-index:20;background:rgba(15,18,13,.82);backdrop-filter:blur(10px);border-bottom:1px solid transparent;transition:border-color .3s}
+  header.scrolled{border-color:var(--line)}
+  nav{display:flex;align-items:center;justify-content:space-between;height:68px}
+  .logo{font-family:var(--serif);font-style:italic;font-size:24px;text-decoration:none}
+  .logo span{color:var(--accent)}
+  nav ul{display:flex;gap:28px;list-style:none}
+  nav ul a{text-decoration:none;font-family:var(--mono);font-size:13px;color:var(--muted);transition:color .2s}
+  nav ul a:hover{color:var(--ink)}
+  .menu-btn{display:none;background:none;border:1px solid var(--line);color:var(--ink);font:13px var(--mono);padding:8px 12px;border-radius:8px;cursor:pointer}
+
+  /* hero */
+  .hero{padding:96px 0 88px;display:grid;grid-template-columns:1.15fr .85fr;gap:56px;align-items:center}
+  .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;color:var(--muted)}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(198,242,106,.6);animation:pulse 2.4s infinite}
+  @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(198,242,106,0)}100%{box-shadow:0 0 0 0 rgba(198,242,106,0)}}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.02em;margin:28px 0 26px}
+  h1 em{color:var(--accent)}
+  .lede{font-size:19px;color:var(--muted);max-width:34ch}
+  .lede strong{color:var(--ink);font-weight:500}
+  .cta{display:flex;gap:14px;flex-wrap:wrap;margin-top:36px}
+  .btn{display:inline-flex;align-items:center;gap:8px;padding:13px 22px;border-radius:10px;text-decoration:none;font-weight:500;font-size:15px;transition:transform .2s, background .2s}
+  .btn:hover{transform:translateY(-2px)}
+  .btn-primary{background:var(--accent);color:var(--accent-ink)}
+  .btn-ghost{border:1px solid var(--line)}
+  .btn-ghost:hover{background:var(--bg-2)}
+
+  .code{background:var(--bg-2);border:1px solid var(--line);border-radius:16px;overflow:hidden;font-family:var(--mono);font-size:13.5px;line-height:1.85;box-shadow:0 30px 60px -30px rgba(0,0,0,.6);transform:rotate(1.2deg)}
+  .code-top{display:flex;align-items:center;gap:7px;padding:12px 16px;border-bottom:1px solid var(--line);color:var(--muted);font-size:12px}
+  .code-top i{width:10px;height:10px;border-radius:50%;background:#2f362a}
+  .code-top span{margin-left:8px}
+  .code pre{padding:20px 22px;white-space:pre;overflow-x:auto}
+  .t-tag{color:var(--warm)} .t-key{color:#8fb8ff} .t-str{color:var(--accent)} .t-com{color:#5e6757} .t-op{color:var(--muted)}
+  .caret{display:inline-block;width:8px;height:16px;background:var(--accent);vertical-align:-3px;animation:blink 1.1s steps(1) infinite}
+  @keyframes blink{50%{opacity:0}}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
+  .stat{padding:30px 24px;border-left:1px solid var(--line)}
+  .stat:first-child{border-left:none;padding-left:0}
+  .stat b{display:block;font-family:var(--serif);font-weight:400;font-size:44px;line-height:1;margin-bottom:8px}
+  .stat span{color:var(--muted);font-size:14px}
+
+  section{padding:110px 0 0}
+  .sec-head{display:grid;grid-template-columns:240px 1fr;gap:40px;margin-bottom:48px}
+  h2{font-family:var(--serif);font-weight:400;font-size:clamp(34px,4.4vw,52px);line-height:1.05;letter-spacing:-.015em}
+  h2 em{color:var(--accent)}
+
+  /* capabilities */
+  .caps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .cap{background:var(--bg-2);border:1px solid var(--line);border-radius:14px;padding:28px;transition:border-color .25s, transform .25s}
+  .cap:hover{border-color:#4a5540;transform:translateY(-3px)}
+  .cap .num{color:var(--accent)}
+  .cap h3{font-family:var(--serif);font-weight:400;font-size:24px;margin:14px 0 10px;line-height:1.2}
+  .cap p{color:var(--muted);font-size:15.5px}
+
+  /* experience */
+  .xp{border-top:1px solid var(--line)}
+  .job{display:grid;grid-template-columns:240px 1fr;gap:40px;padding:40px 0;border-bottom:1px solid var(--line)}
+  .job .when{color:var(--muted)}
+  .job .when .mono{display:block;margin-bottom:6px;color:var(--ink)}
+  .job h3{font-family:var(--serif);font-weight:400;font-size:28px;line-height:1.2}
+  .job h3 a{text-decoration:none;border-bottom:1px solid var(--line)}
+  .job h3 a:hover{border-color:var(--accent)}
+  .job .role{color:var(--accent);font-family:var(--mono);font-size:13px;margin:6px 0 18px}
+  .badge{display:inline-block;background:rgba(198,242,106,.1);border:1px solid rgba(198,242,106,.35);color:var(--accent);border-radius:999px;padding:3px 12px;font:12px var(--mono);margin-bottom:18px}
+  .job ul{list-style:none;display:grid;gap:12px}
+  .job li{position:relative;padding-left:22px;color:#c9cfc0}
+  .job li::before{content:"→";position:absolute;left:0;color:var(--muted)}
+
+  /* skills */
+  .skills{display:grid;grid-template-columns:repeat(2,1fr);gap:0;border-top:1px solid var(--line)}
+  .skill-group{padding:28px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:170px 1fr;gap:20px}
+  .skill-group:nth-child(odd){padding-right:32px}
+  .skill-group:nth-child(even){padding-left:32px;border-left:1px solid var(--line)}
+  .skill-group:last-child:nth-child(odd){grid-column:1/-1;grid-template-columns:170px 1fr}
+  .chips{display:flex;flex-wrap:wrap;gap:8px}
+  .chip{border:1px solid var(--line);border-radius:8px;padding:5px 11px;font:13px var(--mono);color:#cdd3c4;transition:all .2s}
+  .chip:hover{border-color:var(--accent);color:var(--accent)}
+
+  /* recognition */
+  .recog{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+  .card{border:1px solid var(--line);border-radius:14px;padding:28px;display:flex;flex-direction:column;gap:12px;text-decoration:none;transition:border-color .25s, background .25s}
+  a.card:hover{border-color:var(--accent);background:var(--bg-2)}
+  .card h3{font-family:var(--serif);font-weight:400;font-size:22px;line-height:1.25}
+  .card p{color:var(--muted);font-size:15px;flex:1}
+  .card .go{font:13px var(--mono);color:var(--accent)}
+
+  /* contact */
+  .contact{margin:120px 0 0;padding:90px 0;border-top:1px solid var(--line);text-align:center}
+  .contact h2{font-size:clamp(44px,7vw,88px);margin:18px 0 22px}
+  .contact p{color:var(--muted);max-width:46ch;margin:0 auto 36px}
+  .mail{font-family:var(--serif);font-style:italic;font-size:clamp(22px,3vw,32px);text-decoration:none;border-bottom:1px solid var(--accent);padding-bottom:2px}
+  .socials{display:flex;justify-content:center;gap:12px;margin-top:40px;flex-wrap:wrap}
+  footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
+  footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+
+  /* reveal */
+  .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
+  .reveal.in{opacity:1;transform:none}
+  @media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.reveal{opacity:1;transform:none}html{scroll-behavior:auto}}
+
+  /* responsive */
+  @media (max-width:900px){
+    .hero{grid-template-columns:1fr;padding:64px 0}
+    .code{transform:none}
+    .stats{grid-template-columns:repeat(2,1fr)}
+    .stat:nth-child(3){border-left:none;padding-left:0}
+    .stat:nth-child(n+3){border-top:1px solid var(--line)}
+    .sec-head,.job{grid-template-columns:1fr;gap:14px}
+    .caps,.recog{grid-template-columns:1fr}
+    .skills{grid-template-columns:1fr}
+    .skill-group:nth-child(odd),.skill-group:nth-child(even){padding:24px 0;border-left:none}
+    section{padding-top:80px}
+  }
+  @media (max-width:720px){
+    nav ul{display:none;position:absolute;top:68px;left:0;right:0;flex-direction:column;gap:0;background:var(--bg);border-bottom:1px solid var(--line)}
+    nav ul.open{display:flex}
+    nav ul a{display:block;padding:16px 28px;font-size:15px}
+    .menu-btn{display:block}
+    .skill-group{grid-template-columns:1fr;gap:12px}
+  }
+</style>
+</head>
+<body>
+
+<header id="top">
+  <nav class="wrap" aria-label="Main">
+    <a href="#top" class="logo">kedar<span>.</span></a>
+    <button class="menu-btn" aria-expanded="false" aria-controls="menu">menu</button>
+    <ul id="menu">
+      <li><a href="#work">What I do</a></li>
+      <li><a href="#experience">Experience</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#recognition">Recognition</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </nav>
+</header>
+
+<main>
+  <div class="wrap">
+    <div class="hero">
+      <div class="reveal">
+        <div class="status mono"><span class="dot"></span>Shopify Developer · India · Remote</div>
+        <h1>Kedar Malap builds <em>Shopify</em> stores that load fast and sell.</h1>
+        <p class="lede">Mid-level Shopify developer at <strong>dear digital</strong>. I work across <strong>Shopify Plus</strong> storefronts, <strong>Functions</strong>, custom apps and ERP/CDP integrations, with a focus on performance and conversion.</p>
+        <div class="cta">
+          <a class="btn btn-primary" href="mailto:kedar.malap.06@gmail.com">Get in touch →</a>
+          <a class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn</a>
+        </div>
+      </div>
+      <div class="code reveal" aria-hidden="true">
+        <div class="code-top"><i></i><i></i><i></i><span>sections/developer.liquid</span></div>
+<pre><span class="t-com">{%- comment -%} about me {%- endcomment -%}</span>
+<span class="t-tag">{%- assign</span> <span class="t-key">dev</span> <span class="t-op">=</span> <span class="t-str">'Kedar Malap'</span> <span class="t-tag">-%}</span>
+
+<span class="t-tag">{%- for</span> <span class="t-key">store</span> <span class="t-tag">in</span> <span class="t-key">clients</span> <span class="t-tag">-%}</span>
+  <span class="t-tag">{%- render</span> <span class="t-str">'storefront'</span>,
+      <span class="t-key">plan</span>: <span class="t-str">'plus'</span>,
+      <span class="t-key">core_web_vitals</span>: <span class="t-str">'green'</span>,
+      <span class="t-key">built_by</span>: <span class="t-key">dev</span>
+  <span class="t-tag">-%}</span>
+<span class="t-tag">{%- endfor -%}</span>
+
+<span class="t-op">{{</span> <span class="t-str">'Let\'s build'</span> <span class="t-op">|</span> <span class="t-key">upcase</span> <span class="t-op">}}</span><span class="caret"></span></pre>
+      </div>
+    </div>
+
+    <div class="stats reveal">
+      <div class="stat"><b>3+</b><span>years building on Shopify</span></div>
+      <div class="stat"><b>Plus</b><span>Shopify Plus storefronts &amp; checkout</span></div>
+      <div class="stat"><b>2026</b><span>Promoted to mid-level developer</span></div>
+      <div class="stat"><b>9.05</b><span>CGPA, B.E. Information Technology</span></div>
+    </div>
+
+    <section id="work">
+      <div class="sec-head reveal">
+        <div class="label">01 — What I do</div>
+        <h2>From theme code to <em>backend</em> workflows.</h2>
+      </div>
+      <div class="caps">
+        <div class="cap reveal">
+          <div class="num mono">/ storefronts</div>
+          <h3>Shopify &amp; Plus storefronts</h3>
+          <p>Custom themes and storefront features in Liquid, JavaScript, HTML and CSS, built to be scalable, maintainable and on-brand.</p>
+        </div>
+        <div class="cap reveal">
+          <div class="num mono">/ extend</div>
+          <h3>Functions &amp; App Extensions</h3>
+          <p>Custom logic with Shopify Functions and App Extensions, including advanced discount logic, plus custom apps and backend workflows built on Gadget.dev.</p>
+        </div>
+        <div class="cap reveal">
+          <div class="num mono">/ integrate</div>
+          <h3>APIs &amp; integrations</h3>
+          <p>GraphQL and REST integrations with ERP systems, customer data platforms (CDP), Klaviyo and custom APIs, keeping products, inventory, customers and orders reliably in sync.</p>
+        </div>
+        <div class="cap reveal">
+          <div class="num mono">/ performance</div>
+          <h3>Speed &amp; Core Web Vitals</h3>
+          <p>Code refactoring, asset optimization and responsive UI work that make stores load faster and convert better.</p>
+        </div>
+        <div class="cap reveal">
+          <div class="num mono">/ automate</div>
+          <h3>Shopify Flow automation</h3>
+          <p>Automated store operations with Shopify Flow, so merchants spend less time on manual work.</p>
+        </div>
+        <div class="cap reveal">
+          <div class="num mono">/ configure</div>
+          <h3>Store setup &amp; operations</h3>
+          <p>Payments, shipping, taxes, domains/DNS, multilingual and multi-currency, plus catalogs, collections, metafields and merchandising across multiple Plus stores.</p>
+        </div>
+      </div>
+    </section>
+
+    <!--
+      ADD YOUR PROJECTS HERE (strongly recommended).
+      Copy this block for each store / app you can show publicly:
+
+    <section id="projects">
+      <div class="sec-head reveal">
+        <div class="label">— Selected work</div>
+        <h2>Stores I've <em>shipped</em>.</h2>
+      </div>
+      <div class="recog">
+        <a class="card reveal" href="https://example-store.com" target="_blank" rel="noopener">
+          <span class="label">Shopify Plus · Theme</span>
+          <h3>Client / store name</h3>
+          <p>What you built and the result (e.g. LCP from 4.1s to 1.9s).</p>
+          <span class="go">Visit store ↗</span>
+        </a>
+      </div>
+    </section>
+    -->
+
+    <section id="experience">
+      <div class="sec-head reveal">
+        <div class="label">02 — Experience</div>
+        <h2>Where I've <em>built</em>.</h2>
+      </div>
+      <div class="xp">
+        <article class="job reveal">
+          <div class="when"><span class="mono">07/2024 — present</span>Remote</div>
+          <div>
+            <h3><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a></h3>
+            <div class="role">Shopify Developer</div>
+            <span class="badge">Promoted to Mid-level · July 2026</span>
+            <ul>
+              <li>Promoted from Junior to Mid-level Shopify Developer based on technical expertise and project ownership.</li>
+              <li>Develop and optimize Shopify and Shopify Plus storefronts for scalability, performance, maintainability and conversion.</li>
+              <li>Build custom solutions with Liquid, Shopify Functions, App Extensions, advanced discount logic, JavaScript, HTML, CSS and custom storefront functionality.</li>
+              <li>Develop and maintain custom Shopify apps and backend workflows with <a href="https://gadget.dev/" target="_blank" rel="noopener" style="color:var(--accent)">Gadget.dev</a> and Shopify's app ecosystem.</li>
+              <li>Integrate Shopify with ERP systems, customer data platforms (CDP), Klaviyo and custom APIs, keeping products, inventory, customers and orders reliably in sync.</li>
+              <li>Design and maintain Shopify Flow automations that streamline operations and cut manual work.</li>
+              <li>Improve storefront performance through Core Web Vitals optimization, code refactoring, asset optimization and responsive UI enhancements.</li>
+              <li>Configure stores end to end: payment gateways, shipping, taxes, domains/DNS, multilingual and multi-currency.</li>
+              <li>Manage product catalogs, collections, metafields and merchandising across multiple Shopify Plus stores.</li>
+              <li>Collaborate with designers, project managers and developers on solution planning, code reviews, GitHub workflows, release management, documentation and post-launch support.</li>
+              <li>Maintain multiple Shopify projects with GitHub-based version control and multi-store development workflows.</li>
+            </ul>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="when"><span class="mono">09/2023 — 02/2024</span>Remote · Internship</div>
+          <div>
+            <h3><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a></h3>
+            <div class="role">Shopify Theme Developer Intern</div>
+            <ul>
+              <li>Developed responsive, user-friendly Shopify themes with a strong focus on performance, accessibility and ease of customization.</li>
+              <li>Helped build intuitive storefronts that simplified store management while supporting each brand's unique design and business requirements.</li>
+              <li>Worked with Shopify Partners and Gadget.dev. <a href="https://drive.google.com/file/d/1U4tbdpJu3dbIEkL05Mb5cAG9qWlw6EAQ/view?usp=sharing" target="_blank" rel="noopener" style="color:var(--accent)">View certificate ↗</a></li>
+            </ul>
+          </div>
+        </article>
+        <article class="job reveal">
+          <div class="when"><span class="mono">2020 — 05/2024</span>Education</div>
+          <div>
+            <h3><a href="https://vcet.edu.in/" target="_blank" rel="noopener">Vidyavardhini's College of Engineering and Technology</a></h3>
+            <div class="role">B.E. in Information Technology · 9.05 CGPA</div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <section id="skills">
+      <div class="sec-head reveal">
+        <div class="label">03 — Skills</div>
+        <h2>The <em>toolkit</em>.</h2>
+      </div>
+      <div class="skills reveal">
+        <div class="skill-group">
+          <div class="label">Languages</div>
+          <div class="chips"><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript (ES6+)</span><span class="chip">Liquid</span><span class="chip">SCSS</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Shopify</div>
+          <div class="chips"><span class="chip">Shopify Plus</span><span class="chip">Shopify Functions</span><span class="chip">App Extensions</span><span class="chip">Shopify CLI</span><span class="chip">Theme Development</span><span class="chip">Shopify Flow</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Integrations</div>
+          <div class="chips"><span class="chip">REST APIs</span><span class="chip">GraphQL</span><span class="chip">Admin API</span><span class="chip">Storefront API</span><span class="chip">Klaviyo</span><span class="chip">ERP integration</span><span class="chip">CDP integration</span><span class="chip">Gadget.dev</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Frontend</div>
+          <div class="chips"><span class="chip">Tailwind CSS</span><span class="chip">Responsive Design</span><span class="chip">Performance Optimization</span><span class="chip">Core Web Vitals</span><span class="chip">Technical SEO</span></div>
+        </div>
+        <div class="skill-group">
+          <div class="label">Tools</div>
+          <div class="chips"><span class="chip">Git</span><span class="chip">GitHub</span><span class="chip">VS Code</span><span class="chip">Cursor</span><span class="chip">Claude</span><span class="chip">Postman</span><span class="chip">Chrome DevTools</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section id="recognition">
+      <div class="sec-head reveal">
+        <div class="label">04 — Recognition</div>
+        <h2>Beyond the <em>storefront</em>.</h2>
+      </div>
+      <div class="recog">
+        <a class="card reveal" href="https://certificate.givemycertificate.com/c/4278eb01-aea5-41a8-829e-037f60b6c5e2" target="_blank" rel="noopener">
+          <span class="label">Award · 2022</span>
+          <h3>Runner-up, VCET Hackathon</h3>
+          <p>30-hour coding competition. Built a cybersecurity tool pairing a port scanner, which maps open entry points, with a vulnerability scanner that finds security gaps in a website.</p>
+          <span class="go">View certificate ↗</span>
+        </a>
+        <a class="card reveal" href="https://ieeexplore.ieee.org/document/10392476" target="_blank" rel="noopener">
+          <span class="label">Publication · IEEE 2023</span>
+          <h3>Real-Time Stock Price Prediction Using Machine Learning</h3>
+          <p>Published at the International Conference on Advanced Computing Technologies and Applications.</p>
+          <span class="go">Read on IEEE Xplore ↗</span>
+        </a>
+        <a class="card reveal" href="https://drive.google.com/file/d/1U4tbdpJu3dbIEkL05Mb5cAG9qWlw6EAQ/view?usp=sharing" target="_blank" rel="noopener">
+          <span class="label">Certificate · 2024</span>
+          <h3>Shopify Theme Developer Internship</h3>
+          <p>Completed at dear digital, working with Shopify Partners and Gadget.dev.</p>
+          <span class="go">View certificate ↗</span>
+        </a>
+      </div>
+    </section>
+
+    <section id="contact" class="contact reveal">
+      <div class="label">05 — Contact</div>
+      <h2>Have a store to <em>build</em>?</h2>
+      <p>Open to conversations about Shopify projects, collaborations and new opportunities.</p>
+      <a class="mail" href="mailto:kedar.malap.06@gmail.com">kedar.malap.06@gmail.com</a>
+      <div class="socials">
+        <a class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn ↗</a>
+        <!-- Add your GitHub: <a class="btn btn-ghost" href="https://github.com/YOUR-USERNAME" target="_blank" rel="noopener">GitHub ↗</a> -->
+      </div>
+    </section>
+  </div>
+</main>
+
+<footer>
+  <div class="wrap mono">
+    <span>© <span id="yr">2026</span> Kedar Malap</span>
+    <a href="#top" style="text-decoration:none">Back to top ↑</a>
+  </div>
+</footer>
+
+<script>
+  document.getElementById('yr').textContent = new Date().getFullYear();
+  const header = document.querySelector('header');
+  addEventListener('scroll', () => header.classList.toggle('scrolled', scrollY > 10), {passive:true});
+  const btn = document.querySelector('.menu-btn'), menu = document.getElementById('menu');
+  btn.addEventListener('click', () => { const o = menu.classList.toggle('open'); btn.setAttribute('aria-expanded', o); });
+  menu.querySelectorAll('a').forEach(a => a.addEventListener('click', () => { menu.classList.remove('open'); btn.setAttribute('aria-expanded', false); }));
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
+    document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+  } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+</script>
+</body>
+</html>

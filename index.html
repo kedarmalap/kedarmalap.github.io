@@ -198,7 +198,7 @@
         <h1>Kedar Malap builds <em>Shopify</em> stores that load fast and sell.</h1>
         <p class="lede">Mid-level Shopify developer at <strong>dear digital</strong>. I work across <strong>Shopify Plus</strong> storefronts, <strong>Functions</strong>, custom apps and ERP/CDP integrations, with a focus on performance and conversion.</p>
         <div class="cta">
-          <a data-goatcounter-click="hero-email" class="btn btn-primary" href="mailto:kedar.malap.06@gmail.com">Get in touch →</a>
+          <a data-goatcounter-click="hero-contact" class="btn btn-primary" href="#contact">Get in touch →</a>
           <a data-goatcounter-click="hero-linkedin" class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn</a>
           <a data-goatcounter-click="hero-github" class="btn btn-ghost" href="https://github.com/kedarmalap" target="_blank" rel="noopener">GitHub</a>
         </div>
@@ -439,6 +439,7 @@
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
 
+  document.querySelector('[data-goatcounter-click="hero-contact"]').addEventListener('click', () => setTimeout(() => document.querySelector('#contact-form input[name=name]').focus({preventScroll:true}), 600));
   // contact form → Web3Forms
   const form = document.getElementById('contact-form');
   if (form) form.addEventListener('submit', async e => {

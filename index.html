@@ -131,6 +131,22 @@
   footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted)}
   footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
 
+
+  /* contact form */
+  .cform{max-width:640px;margin:44px auto 0;text-align:left;background:var(--bg-2);border:1px solid var(--line);border-radius:18px;padding:30px;display:grid;gap:16px}
+  .cform .row{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+  .cform label{display:grid;gap:7px;font:12px var(--mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
+  .cform input,.cform textarea{width:100%;background:var(--bg);border:1px solid var(--line);border-radius:10px;padding:13px 14px;color:var(--ink);font:16px var(--sans);transition:border-color .2s}
+  .cform textarea{min-height:140px;resize:vertical}
+  .cform input:focus,.cform textarea:focus{outline:none;border-color:var(--accent)}
+  .cform button{justify-self:start;border:none;cursor:pointer;font-family:var(--sans)}
+  .cform button[disabled]{opacity:.6;cursor:wait;transform:none}
+  .cform .hp{position:absolute;left:-9999px}
+  .form-status{font:14px var(--mono);min-height:20px}
+  .form-status.ok{color:var(--accent)} .form-status.err{color:#ff8a7a}
+  .contact .or{margin:28px auto 0;color:var(--muted);font-size:14px}
+  @media (max-width:720px){.cform .row{grid-template-columns:1fr}.cform{padding:22px}}
+
   /* reveal */
   .reveal{opacity:0;transform:translateY(18px);transition:opacity .7s ease, transform .7s ease}
   .reveal.in{opacity:1;transform:none}
@@ -381,7 +397,21 @@
       <div class="label">05 — Contact</div>
       <h2>Have a store to <em>build</em>?</h2>
       <p>Open to conversations about Shopify projects, collaborations and new opportunities.</p>
-      <a data-goatcounter-click="contact-email" class="mail" href="mailto:kedar.malap.06@gmail.com">kedar.malap.06@gmail.com</a>
+      <form class="cform" id="contact-form" novalidate>
+        <input type="hidden" name="access_key" value="8db37b6a-20e5-4d63-a18b-f86efd0036f9">
+        <input type="hidden" name="subject" value="New message from your portfolio">
+        <input type="hidden" name="from_name" value="kedarmalap.github.io">
+        <input type="checkbox" name="botcheck" class="hp" tabindex="-1" autocomplete="off">
+        <div class="row">
+          <label>Name<input type="text" name="name" required autocomplete="name" placeholder="Your name"></label>
+          <label>Email<input type="email" name="email" required autocomplete="email" placeholder="you@company.com"></label>
+        </div>
+        <label>Company <span style="text-transform:none;letter-spacing:0">(optional)</span><input type="text" name="company" autocomplete="organization" placeholder="Where you work"></label>
+        <label>Message<textarea name="message" required placeholder="Tell me about the role or project"></textarea></label>
+        <button type="submit" class="btn btn-primary">Send message →</button>
+        <div class="form-status" role="status" aria-live="polite"></div>
+      </form>
+      <p class="or">or email me directly at <a data-goatcounter-click="contact-email" class="mail" style="font-size:inherit" href="mailto:kedar.malap.06@gmail.com">kedar.malap.06@gmail.com</a></p>
       <div class="socials">
         <a data-goatcounter-click="contact-linkedin" class="btn btn-ghost" href="https://www.linkedin.com/in/kedarmalap" target="_blank" rel="noopener">LinkedIn ↗</a>
         <a data-goatcounter-click="contact-github" class="btn btn-ghost" href="https://github.com/kedarmalap" target="_blank" rel="noopener">GitHub ↗</a>
@@ -408,6 +438,29 @@
     const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {threshold:.12});
     document.querySelectorAll('.reveal').forEach(el => io.observe(el));
   } else document.querySelectorAll('.reveal').forEach(el => el.classList.add('in'));
+
+  // contact form → Web3Forms
+  const form = document.getElementById('contact-form');
+  if (form) form.addEventListener('submit', async e => {
+    e.preventDefault();
+    const status = form.querySelector('.form-status'), btn = form.querySelector('button');
+    const set = (msg, cls) => { status.textContent = msg; status.className = 'form-status ' + (cls || ''); };
+    if (!form.checkValidity()) { set('Please fill in your name, a valid email and a message.', 'err'); return; }
+    if (form.botcheck.checked) return;
+    btn.disabled = true; set('Sending…');
+    try {
+      const res = await fetch('https://api.web3forms.com/submit', {
+        method: 'POST', headers: {'Content-Type': 'application/json', Accept: 'application/json'},
+        body: JSON.stringify(Object.fromEntries(new FormData(form)))
+      });
+      const data = await res.json();
+      if (data.success) {
+        set('Thanks! Your message is on its way. I\'ll reply soon.', 'ok'); form.reset();
+        if (window.goatcounter && goatcounter.count) goatcounter.count({path: 'contact-form-sent', title: 'Contact form sent', event: true});
+      } else set(data.message || 'Something went wrong. Please email me directly.', 'err');
+    } catch { set('Could not send. Please email me directly.', 'err'); }
+    btn.disabled = false;
+  });
 </script>
 <script data-goatcounter="https://kedarmalap.goatcounter.com/count" async src="//gc.zgo.at/count.js"></script>
 </body>

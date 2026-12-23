@@ -8,6 +8,9 @@
 <meta property="og:title" content="Kedar Malap — Shopify Developer">
 <meta property="og:description" content="ERP integrations, custom Shopify apps, checkout extensions and B2B commerce.">
 <meta property="og:type" content="website">
+<meta property="og:url" content="https://kedarmalap.github.io/">
+<meta property="og:image" content="https://kedarmalap.github.io/photo.jpeg">
+<link rel="canonical" href="https://kedarmalap.github.io/">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'><rect width='64' height='64' rx='14' fill='%2311140f'/><text x='50%25' y='56%25' font-family='Georgia,serif' font-size='34' font-style='italic' fill='%23c6f26a' text-anchor='middle' dominant-baseline='middle'>km</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -51,7 +54,7 @@
   .status{display:inline-flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:999px;padding:6px 14px 6px 10px;color:var(--muted)}
   .dot{flex:none;width:8px;height:8px;border-radius:50%;background:var(--accent);box-shadow:0 0 0 0 rgba(198,242,106,.6);animation:pulse 2.4s infinite}
   @keyframes pulse{70%{box-shadow:0 0 0 10px rgba(198,242,106,0)}100%{box-shadow:0 0 0 0 rgba(198,242,106,0)}}
-  h1{font-family:var(--serif);font-weight:400;font-size:clamp(48px,7.4vw,92px);line-height:.98;letter-spacing:-.02em;margin:28px 0 26px}
+  h1{font-family:var(--serif);font-weight:400;font-size:clamp(44px,6.2vw,78px);line-height:.98;letter-spacing:-.02em;margin:28px 0 26px}
   h1 em{color:var(--accent)}
   .lede{font-size:19px;color:var(--muted);max-width:34ch}
   .lede strong{color:var(--ink);font-weight:500}
@@ -122,8 +125,6 @@
   .project .chips{margin-top:auto}
   .project .visit{align-self:flex-start;margin-top:20px}
   @media (min-width:901px){
-    .project:last-child:nth-child(odd){grid-column:1/-1}
-    .project:last-child:nth-child(odd) .ticks{grid-template-columns:1fr 1fr}
     .hero .cta{gap:10px}
     .hero .cta .btn{padding:13px 18px}
   }
@@ -140,6 +141,11 @@
   .project .more .ticks{margin:0}
   .also{margin-top:18px;color:var(--muted);font-size:15.5px}
   .also b{color:var(--ink);font-weight:500}
+
+  .shot{position:relative;overflow:hidden;border:1px solid var(--line);border-radius:10px;background:#11150e;margin-bottom:24px;aspect-ratio:460/220}
+  .shot svg,.shot img{position:absolute;inset:0;width:100%;height:100%;display:block}
+  .shot img{object-fit:cover;object-position:top}
+  .shot.tall{aspect-ratio:320/360;margin:28px auto 0;max-width:420px}
 
   /* integration map */
   .map-wrap{overflow-x:auto;border:1px solid var(--line);border-radius:14px}
@@ -170,6 +176,11 @@
   .job .role{color:var(--accent);font-family:var(--mono);font-size:13px;margin:6px 0 18px}
   .badge{display:inline-block;background:rgba(198,242,106,.1);border:1px solid rgba(198,242,106,.35);color:var(--accent);border-radius:999px;padding:3px 12px;font:12px var(--mono);margin-bottom:18px}
   .job ul{list-style:none;display:grid;gap:12px}
+  .job .chips{margin-top:22px}
+  .job .clients{margin-top:20px;color:var(--muted);font-size:15.5px}
+  .job .clients b{color:var(--ink);font-weight:500}
+  .job .clients a{color:var(--accent);text-decoration:none;border-bottom:1px solid rgba(198,242,106,.4)}
+  .job .role a{color:inherit}
   .job .sum{color:var(--muted);margin-bottom:18px;max-width:62ch}
   .job li b{color:var(--ink);font-weight:500}
   .job li{position:relative;padding-left:22px;color:#c9cfc0}
@@ -290,8 +301,8 @@
     <div class="hero">
       <div class="reveal">
         <div class="status mono"><span class="dot"></span>Currently building Shopify Plus stores at dear digital</div>
-        <h1>Kedar Malap builds <em>Shopify</em> stores that load fast and sell.</h1>
-        <p class="lede">Medior Shopify developer at <strong>dear digital</strong>. I connect Shopify to <strong>ERP systems</strong> and build <strong>custom apps</strong>, checkout extensions and B2B features.</p>
+        <h1>Kedar Malap connects <em>Shopify</em> to the systems behind the store.</h1>
+        <p class="lede">Medior Shopify developer at <strong>dear digital</strong>. I work on <strong>ERP integrations</strong>, <strong>custom apps</strong>, checkout extensions and B2B features.</p>
         <div class="cta">
           <a data-goatcounter-click="hero-projects" class="btn btn-primary" href="#projects">See my work →</a>
           <a data-goatcounter-click="hero-contact" class="btn btn-ghost" href="#contact">Get in touch</a>
@@ -308,7 +319,7 @@
 <span class="t-tag">{%- for</span> <span class="t-key">store</span> <span class="t-tag">in</span> <span class="t-key">clients</span> <span class="t-tag">-%}</span>
   <span class="t-tag">{%- render</span> <span class="t-str">'storefront'</span>,
       <span class="t-key">plan</span>: <span class="t-str">'plus'</span>,
-      <span class="t-key">core_web_vitals</span>: <span class="t-str">'green'</span>,
+      <span class="t-key">erp</span>: <span class="t-str">'in_sync'</span>,
       <span class="t-key">built_by</span>: <span class="t-key">dev</span>
   <span class="t-tag">-%}</span>
 <span class="t-tag">{%- endfor -%}</span>
@@ -319,7 +330,7 @@
     </div>
 
     <div class="stats reveal">
-      <div class="stat"><b>3+</b><span>years building on Shopify</span></div>
+      <div class="stat"><b>3</b><span>years of Shopify work at dear digital, internship included</span></div>
       <div class="stat"><b>4</b><span>ERP systems worked with: ProfitPlus, Midelco, Navision, Becosoft</span></div>
       <div class="stat"><b>B2B + B2C</b><span>Shopify and Shopify Plus stores</span></div>
       <div class="stat"><b>2026</b><span>Promoted to medior developer</span></div>
@@ -336,7 +347,7 @@
           <h3>Keeping a party store and its ERP in step</h3>
           <p>Feestwinkel sells party supplies to consumers and businesses, and rents them out too. I worked on the integration that keeps products, stock, customers and orders aligned between Shopify and ProfitPlus.</p>
           <ul class="ticks">
-            <li>Catalogue, stock, customer and order sync, including supplier stock</li>
+            <li>Catalog, stock, customer and order sync, including supplier stock</li>
             <li>Separate order flows for B2B, B2C and rental</li>
             <li>Gift voucher validation and balance updates</li>
             <li>Retry and rate-limit handling for full and incremental syncs</li>
@@ -355,6 +366,7 @@
           <div class="chips"><span class="chip">ProfitPlus ERP</span><span class="chip">GraphQL bulk operations</span><span class="chip">Shopify B2B</span><span class="chip">Metaobjects</span><span class="chip">Peliqan</span></div>
           <a class="visit" data-goatcounter-click="project-feestwinkel" href="https://www.feestwinkel.be" target="_blank" rel="noopener">Visit store ↗</a>
         </div>
+        <div>
         <dl class="facts">
           <div><dt>Client</dt><dd>Feestwinkel, Belgium</dd></div>
           <div><dt>Period</dt><dd>Jul 2026 — Oct 2026</dd></div>
@@ -362,9 +374,12 @@
           <div><dt>Scope</dt><dd>ERP integration, testing, go-live</dd></div>
           <div><dt>With</dt><dd>dear digital</dd></div>
         </dl>
+        <div class="shot tall" data-shot="feestwinkel"><svg viewBox="0 0 320 360" role="img" aria-label="Illustration: products, stock, customers and orders moving between ProfitPlus and Shopify" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="40" y="24" width="240" height="62" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="160" y="61" fill="#ecefe6" font-size="16" text-anchor="middle">ProfitPlus ERP</text><rect x="40" y="274" width="240" height="62" rx="8" fill="#1c2118" stroke="#c6f26a" /><text x="160" y="311" fill="#c6f26a" font-size="16" text-anchor="middle">Shopify store</text><path d="M66 98V262M61 255L66 262L71 255" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="36" y="168" width="60" height="24" rx="6" fill="#161a13" stroke="#3a4332" /><text x="66" y="184" fill="#ecefe6" font-size="10" text-anchor="middle">products</text><path d="M129 98V262M124 255L129 262L134 255" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="99" y="168" width="60" height="24" rx="6" fill="#161a13" stroke="#3a4332" /><text x="129" y="184" fill="#ecefe6" font-size="10" text-anchor="middle">stock</text><path d="M187 98V262M182 255L187 262L192 255" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M197 262V98M192 105L197 98L202 105" fill="none" stroke="#f2b46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="162" y="168" width="60" height="24" rx="6" fill="#161a13" stroke="#3a4332" /><text x="192" y="184" fill="#ecefe6" font-size="10" text-anchor="middle">customers</text><path d="M255 262V98M250 105L255 98L260 105" fill="none" stroke="#f2b46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="225" y="168" width="60" height="24" rx="6" fill="#161a13" stroke="#3a4332" /><text x="255" y="184" fill="#ecefe6" font-size="10" text-anchor="middle">orders</text></svg></div>
+        </div>
       </article>
       <div class="projects">
         <article class="project reveal">
+          <div class="shot " data-shot="molders"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: stock per shoe size flowing from the ERP to a product page" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="24" y="30" width="168" height="160" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="40" y="56" fill="#9aa391" font-size="14" text-anchor="start">Midelco</text><text x="40" y="88" fill="#ecefe6" font-size="15" text-anchor="start">40</text><text x="176" y="88" fill="#c6f26a" font-size="15" text-anchor="end">3</text><path d="M40 95H176" stroke="#3a4332"/><text x="40" y="114" fill="#ecefe6" font-size="15" text-anchor="start">41</text><text x="176" y="114" fill="#f2b46a" font-size="15" text-anchor="end">0</text><path d="M40 121H176" stroke="#3a4332"/><text x="40" y="140" fill="#ecefe6" font-size="15" text-anchor="start">42</text><text x="176" y="140" fill="#c6f26a" font-size="15" text-anchor="end">5</text><path d="M40 147H176" stroke="#3a4332"/><text x="40" y="166" fill="#ecefe6" font-size="15" text-anchor="start">43</text><text x="176" y="166" fill="#c6f26a" font-size="15" text-anchor="end">1</text><path d="M40 173H176" stroke="#3a4332"/><path d="M204 110H242M235 105L242 110L235 115" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="256" y="30" width="180" height="160" rx="8" fill="#1c2118" stroke="#3a4332" /><circle cx="270" cy="43" r="3" fill="#3a4332"/><circle cx="281" cy="43" r="3" fill="#3a4332"/><path d="M286 122V84C296 92 308 92 316 84L352 106C372 112 396 110 404 122Z" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M282 130H408" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M326 90L320 98M338 97L332 105" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="270" y="148" width="33" height="26" rx="6" fill="none" stroke="#c6f26a" /><text x="286.5" y="166" fill="#ecefe6" font-size="13" text-anchor="middle">40</text><rect x="309" y="148" width="33" height="26" rx="6" fill="none" stroke="#3a4332" /><text x="325.5" y="166" fill="#9aa391" font-size="13" text-anchor="middle">41</text><path d="M311 172L340 150" stroke="#9aa391"/><rect x="348" y="148" width="33" height="26" rx="6" fill="none" stroke="#c6f26a" /><text x="364.5" y="166" fill="#ecefe6" font-size="13" text-anchor="middle">42</text><rect x="387" y="148" width="33" height="26" rx="6" fill="none" stroke="#c6f26a" /><text x="403.5" y="166" fill="#ecefe6" font-size="13" text-anchor="middle">43</text></svg></div>
           <div class="meta mono"><span>01 / Molders</span><span>Feb 2026 — Jul 2026</span></div>
           <h3>Shopify to Midelco ERP integration</h3>
           <p>Shoe retailer whose Shopify store runs alongside the Midelco ERP.</p>
@@ -392,6 +407,7 @@
           </details>
         </article>
         <article class="project reveal">
+          <div class="shot " data-shot="vorwerk"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: orders turned into XML files per country and sent to Navision" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="24" y="62" width="112" height="96" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="80" y="90" fill="#ecefe6" font-size="15" text-anchor="middle">order</text><rect x="42" y="106" width="76" height="6" rx="3" fill="#3a4332"/><rect x="42" y="120" width="54" height="6" rx="3" fill="#3a4332"/><rect x="42" y="134" width="64" height="6" rx="3" fill="#c6f26a"/><path d="M146 110H172M165 105L172 110L165 115" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="222" y="18" width="100" height="118" rx="8" fill="#161a13" stroke="#3a4332" /><text x="312" y="36" fill="#9aa391" font-size="13" text-anchor="end">LU</text><rect x="206" y="44" width="100" height="118" rx="8" fill="#161a13" stroke="#3a4332" /><text x="296" y="62" fill="#9aa391" font-size="13" text-anchor="end">NL</text><rect x="190" y="70" width="100" height="118" rx="8" fill="#161a13" stroke="#c6f26a" /><text x="280" y="88" fill="#c6f26a" font-size="13" text-anchor="end">BE</text><text x="200" y="108" fill="#f2b46a" font-size="14" text-anchor="start">&lt;xml&gt;</text><rect x="210" y="120" width="60" height="6" rx="3" fill="#3a4332"/><rect x="210" y="132" width="44" height="6" rx="3" fill="#3a4332"/><rect x="210" y="144" width="54" height="6" rx="3" fill="#3a4332"/><text x="200" y="172" fill="#c6f26a" font-size="14" text-anchor="start">&lt;vat/&gt;</text><path d="M330 110H354M347 105L354 110L347 115" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="364" y="62" width="76" height="96" rx="8" fill="#1c2118" stroke="#3a4332" /><path d="M382 88c0-9 40-9 40 0v38c0 9-40 9-40 0ZM382 88c0 9 40 9 40 0M382 107c0 9 40 9 40 0" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="402" y="184" fill="#9aa391" font-size="13" text-anchor="middle">Navision</text></svg></div>
           <div class="meta mono"><span>02 / Vorwerk Benelux</span><span>Oct 2025 — present</span></div>
           <h3>Shopify Plus and Navision order integration</h3>
           <p>Ongoing development across order integration, checkout and campaigns.</p>
@@ -418,6 +434,7 @@
           </details>
         </article>
         <article class="project reveal">
+          <div class="shot " data-shot="advisor-portal"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: phone with a QR checkout beside units marked available or sold" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="70" y="14" width="122" height="192" rx="18" fill="#161a13" stroke="#3a4332" /><rect x="116" y="24" width="30" height="6" rx="3" fill="#3a4332"/><rect x="89.0" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="89.0" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="89.0" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="94.6" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="94.6" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="94.6" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="94.6" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="100.2" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="100.2" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="100.2" y="85.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="100.2" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="105.8" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="105.8" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="111.4" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="111.4" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="111.4" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="46.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="51.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="62.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="117.0" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="46.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="51.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="68.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="122.6" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="128.2" y="51.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="128.2" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="128.2" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="128.2" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="46.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="133.8" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="46.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="51.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="62.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="68.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="139.4" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="85.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="145.0" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="150.6" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="85.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="102.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="156.2" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="85.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="90.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="161.8" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="74.0" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="79.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="96.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="107.6" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="113.2" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="118.8" width="5.6" height="5.6" fill="#ecefe6"/><rect x="167.4" y="124.4" width="5.6" height="5.6" fill="#ecefe6"/><rect x="90.4" y="47.4" width="21" height="21" fill="none" stroke="#c6f26a" stroke-width="2.800"/><rect x="96.5" y="53.5" width="9" height="9" fill="#c6f26a"/><rect x="146.4" y="47.4" width="21" height="21" fill="none" stroke="#c6f26a" stroke-width="2.800"/><rect x="152.5" y="53.5" width="9" height="9" fill="#c6f26a"/><rect x="90.4" y="103.4" width="21" height="21" fill="none" stroke="#c6f26a" stroke-width="2.800"/><rect x="96.5" y="109.5" width="9" height="9" fill="#c6f26a"/><rect x="88" y="152" width="86" height="28" rx="8" fill="#c6f26a" stroke="#c6f26a" /><text x="131" y="171" fill="#11140f" font-size="13" text-anchor="middle">checkout</text><rect x="222" y="34" width="206" height="42" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="236" y="60" fill="#ecefe6" font-size="14" text-anchor="start">unit 001</text><text x="414" y="60" fill="#c6f26a" font-size="13" text-anchor="end">available</text><rect x="222" y="88" width="206" height="42" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="236" y="114" fill="#ecefe6" font-size="14" text-anchor="start">unit 002</text><text x="414" y="114" fill="#f2b46a" font-size="13" text-anchor="end">sold</text><rect x="222" y="142" width="206" height="42" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="236" y="168" fill="#ecefe6" font-size="14" text-anchor="start">unit 003</text><text x="414" y="168" fill="#c6f26a" font-size="13" text-anchor="end">available</text></svg></div>
           <div class="meta mono"><span>03 / Advisor portal</span><span>Nov 2025 — Feb 2026</span></div>
           <h3>A direct-selling app for sales advisors</h3>
           <p>Shopify app that lets advisors manage their own stock and customers, and sell in person.</p>
@@ -434,16 +451,17 @@
             <p>Advisors sell physical units they carry themselves, so the same serial number must never be sold twice.</p>
             <h4>In detail</h4>
             <ul class="ticks">
-              <li>Advisor settings, locations and serial numbers modelled with metafields and metaobjects</li>
+              <li>Advisor settings, locations and serial numbers modeled with metafields and metaobjects</li>
               <li>The chosen serial number and advisor travel with the cart into the order</li>
               <li>Shopify Flow used to update the unit and its location after checkout</li>
               <li>Search for products and customers inside the portal</li>
-              <li>Dashboard for main units and accessories</li>
+              <li>Dashboard for main units and accessories, plus a sales report page for advisors</li>
               <li>Smaller extension bundles and support for several languages</li>
             </ul>
           </details>
         </article>
         <article class="project reveal">
+          <div class="shot " data-shot="lannoo"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: books on a shelf beside a proforma invoice" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="36" y="50" width="32" height="132" rx="3" fill="#c6f26a"/><path d="M42 66h20" stroke="#11140f" stroke-width="2"/><rect x="74" y="70" width="32" height="112" rx="3" fill="#4a5540"/><path d="M80 86h20" stroke="#11140f" stroke-width="2"/><rect x="112" y="38" width="32" height="144" rx="3" fill="#f2b46a"/><path d="M118 54h20" stroke="#11140f" stroke-width="2"/><rect x="150" y="60" width="32" height="122" rx="3" fill="#3a4332"/><path d="M156 76h20" stroke="#11140f" stroke-width="2"/><path d="M24 183H204" stroke="#9aa391" stroke-width="2"/><rect x="244" y="22" width="180" height="176" rx="8" fill="#161a13" stroke="#3a4332" /><text x="260" y="50" fill="#ecefe6" font-size="15" text-anchor="start">proforma</text><rect x="260" y="62" width="56" height="6" rx="3" fill="#c6f26a"/><rect x="260" y="88" width="84" height="6" rx="3" fill="#3a4332"/><rect x="376" y="88" width="32" height="6" rx="3" fill="#3a4332"/><rect x="260" y="108" width="72" height="6" rx="3" fill="#3a4332"/><rect x="376" y="108" width="32" height="6" rx="3" fill="#3a4332"/><rect x="260" y="128" width="60" height="6" rx="3" fill="#3a4332"/><rect x="376" y="128" width="32" height="6" rx="3" fill="#3a4332"/><path d="M260 148H408" stroke="#3a4332"/><text x="260" y="174" fill="#9aa391" font-size="13" text-anchor="start">total</text><rect x="362" y="165" width="46" height="8" rx="3" fill="#c6f26a"/></svg></div>
           <div class="meta mono"><span>04 / Lannoo</span><span>Feb 2025 — Oct 2025</span></div>
           <h3>B2B and B2C features for a publisher</h3>
           <p>Custom Shopify features for a Belgian publisher selling to readers and businesses.</p>
@@ -462,7 +480,8 @@
             <ul class="ticks">
               <li>Proforma invoices from draft orders, with logo, VAT number and local date format</li>
               <li>Customer emails when a preorder release date changes, using Shopify Flow and Gadget</li>
-              <li>Shipping VAT discount Function converted from Rust to TypeScript</li>
+              <li>Shipping VAT discount Function converted from Rust to TypeScript, and VAT number validation in checkout</li>
+              <li>E-book download links shown in the customer account</li>
               <li>App setup that creates the required metafields and metaobjects on install</li>
               <li>Abandoned-cart recovery links passed to SALESmanago</li>
               <li>Horizon theme updates merged without losing custom features</li>
@@ -470,6 +489,7 @@
           </details>
         </article>
         <article class="project reveal">
+          <div class="shot " data-shot="noos"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: products saved with hearts and merged into one wishlist" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="24" y="34" width="80" height="150" rx="8" fill="#1c2118" stroke="#3a4332" /><circle cx="64" cy="86" r="20" fill="none" stroke="#ecefe6" stroke-width="1.8"/><path d="M57 66L64 56L71 66Z" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="36" y="134" width="44" height="6" rx="3" fill="#3a4332"/><rect x="36" y="148" width="28" height="6" rx="3" fill="#3a4332"/><path transform="translate(86 167) scale(1.2)" d="M0 5C-9-2-6-9-2.500-8 -1-7.500 0-6 0-5 0-6 1-7.500 2.500-8 6-9 9-2 0 5Z" fill="#c6f26a" stroke="#c6f26a" stroke-width="1.4"/><rect x="116" y="34" width="80" height="150" rx="8" fill="#1c2118" stroke="#3a4332" /><circle cx="156" cy="86" r="17" fill="none" stroke="#ecefe6" stroke-width="1.8"/><path d="M149 69L156 59L163 69Z" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="128" y="134" width="44" height="6" rx="3" fill="#3a4332"/><rect x="128" y="148" width="28" height="6" rx="3" fill="#3a4332"/><path transform="translate(178 167) scale(1.2)" d="M0 5C-9-2-6-9-2.500-8 -1-7.500 0-6 0-5 0-6 1-7.500 2.500-8 6-9 9-2 0 5Z" fill="none" stroke="#9aa391" stroke-width="1.4"/><rect x="208" y="34" width="80" height="150" rx="8" fill="#1c2118" stroke="#3a4332" /><circle cx="248" cy="86" r="14" fill="none" stroke="#ecefe6" stroke-width="1.8"/><path d="M241 72L248 62L255 72Z" fill="none" stroke="#ecefe6" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="220" y="134" width="44" height="6" rx="3" fill="#3a4332"/><rect x="220" y="148" width="28" height="6" rx="3" fill="#3a4332"/><path transform="translate(270 167) scale(1.2)" d="M0 5C-9-2-6-9-2.500-8 -1-7.500 0-6 0-5 0-6 1-7.500 2.500-8 6-9 9-2 0 5Z" fill="#c6f26a" stroke="#c6f26a" stroke-width="1.4"/><path d="M302 110H326M319 105L326 110L319 115" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="338" y="34" width="100" height="150" rx="8" fill="#1c2118" stroke="#c6f26a" /><text x="388" y="60" fill="#ecefe6" font-size="14" text-anchor="middle">my list</text><path transform="translate(358 87) scale(1.1)" d="M0 5C-9-2-6-9-2.500-8 -1-7.500 0-6 0-5 0-6 1-7.500 2.500-8 6-9 9-2 0 5Z" fill="#c6f26a" stroke="#c6f26a" stroke-width="1.4"/><rect x="374" y="82" width="48" height="6" rx="3" fill="#3a4332"/><path transform="translate(358 117) scale(1.1)" d="M0 5C-9-2-6-9-2.500-8 -1-7.500 0-6 0-5 0-6 1-7.500 2.500-8 6-9 9-2 0 5Z" fill="#c6f26a" stroke="#c6f26a" stroke-width="1.4"/><rect x="374" y="112" width="40" height="6" rx="3" fill="#3a4332"/></svg></div>
           <div class="meta mono"><span>05 / NOOS</span><span>Apr 2026 — Aug 2026</span></div>
           <h3>A wishlist for guests and customers</h3>
           <p>Wishlist app I worked on from first version to launch.</p>
@@ -490,11 +510,12 @@
               <li>Daily alert job with error handling and timeouts for Klaviyo</li>
               <li>Faster wishlist button on product pages by removing a start-up request</li>
               <li>Technical documentation and walkthrough video</li>
-              <li>Separate work on the pricing engine: fixes, releases and API cost logging</li>
+              <li>Separate work on the pricing engine: data sync, interface, product creation and releases</li>
             </ul>
           </details>
         </article>
         <article class="project reveal">
+          <div class="shot " data-shot="dhondt"><svg viewBox="0 0 460 220" role="img" aria-label="Illustration: one order split over two stock locations" font-family="IBM Plex Mono, ui-monospace, monospace"><rect x="24" y="74" width="108" height="72" rx="8" fill="#1c2118" stroke="#3a4332" /><text x="78" y="104" fill="#ecefe6" font-size="15" text-anchor="middle">order</text><text x="78" y="126" fill="#9aa391" font-size="13" text-anchor="middle">3 items</text><path d="M132 110H176C200 110 196 58 222 58H244M237 53L244 58L237 63" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><path d="M176 110C200 110 196 162 222 162H244M237 157L244 162L237 167" fill="none" stroke="#f2b46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><rect x="254" y="26" width="182" height="64" rx="8" fill="#1c2118" stroke="#3a4332" /><path d="M270 56L288 42L306 56V74H270ZM282 74V62H294V74" fill="none" stroke="#c6f26a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="322" y="55" fill="#ecefe6" font-size="15" text-anchor="start">location A</text><text x="322" y="75" fill="#9aa391" font-size="13" text-anchor="start">2 items</text><rect x="254" y="130" width="182" height="64" rx="8" fill="#1c2118" stroke="#3a4332" /><path d="M270 160L288 146L306 160V178H270ZM282 178V166H294V178" fill="none" stroke="#f2b46a" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" /><text x="322" y="159" fill="#ecefe6" font-size="15" text-anchor="start">location B</text><text x="322" y="179" fill="#9aa391" font-size="13" text-anchor="start">1 item</text></svg></div>
           <div class="meta mono"><span>06 / Dhondt</span><span>Oct 2026 — in progress</span></div>
           <h3>Shopify to Becosoft ERP connector</h3>
           <p>Interior retailer with several stock locations. The connector is in development and testing.</p>
@@ -522,6 +543,7 @@
         </article>
       </div>
       <p class="also reveal"><b>Also worked on:</b> responsive screens for Joule's simulation flow and client portals, and Tailwind CSS work for Yummygums.</p>
+      <p class="note" id="shot-note">Project visuals are illustrations, not screenshots of client systems.</p>
     </section>
 
     <section id="integrations">
@@ -552,32 +574,32 @@
         <div class="cap reveal">
           <div class="num mono">/ storefronts</div>
           <h3>Shopify &amp; Plus storefronts</h3>
-          <p>Custom themes and storefront features in Liquid, JavaScript, HTML and CSS, built to be scalable, maintainable and on-brand.</p>
+          <p>Theme features in Liquid, JavaScript and CSS: product pages, wishlists, preorder dates, free samples and linked products.</p>
         </div>
         <div class="cap reveal">
           <div class="num mono">/ extend</div>
-          <h3>Functions &amp; App Extensions</h3>
-          <p>Custom logic with Shopify Functions and App Extensions, including advanced discount logic, plus custom apps and backend workflows built on Gadget.dev.</p>
+          <h3>Apps, Functions &amp; extensions</h3>
+          <p>Custom apps in Gadget.dev, checkout and customer account extensions, checkout validation and VAT discount logic.</p>
         </div>
         <div class="cap reveal">
           <div class="num mono">/ integrate</div>
-          <h3>APIs &amp; integrations</h3>
-          <p>GraphQL and REST integrations with ERP systems, customer data platforms (CDP), Klaviyo and custom APIs, keeping products, inventory, customers and orders reliably in sync.</p>
+          <h3>ERP &amp; API integrations</h3>
+          <p>Product, stock, customer and order syncs with ProfitPlus, Midelco, Navision and Becosoft, plus Klaviyo and SALESmanago.</p>
         </div>
         <div class="cap reveal">
           <div class="num mono">/ performance</div>
-          <h3>Speed &amp; Core Web Vitals</h3>
-          <p>Code refactoring, asset optimization and responsive UI work that make stores load faster and convert better.</p>
+          <h3>Performance work</h3>
+          <p>Content that loads only when visible, fewer cart requests, cached wishlist data and smaller extension bundles.</p>
         </div>
         <div class="cap reveal">
           <div class="num mono">/ automate</div>
           <h3>Shopify Flow automation</h3>
-          <p>Automated store operations with Shopify Flow, so merchants spend less time on manual work.</p>
+          <p>Flows for store credit, preorder release-date emails and stock-unit updates after checkout.</p>
         </div>
         <div class="cap reveal">
           <div class="num mono">/ configure</div>
-          <h3>Store setup &amp; operations</h3>
-          <p>Payments, shipping, taxes, domains/DNS, multilingual and multi-currency, plus catalogs, collections, metafields and merchandising across multiple Plus stores.</p>
+          <h3>Store setup &amp; data</h3>
+          <p>Test stores, metafields and metaobjects, B2B companies and locations, VAT scenarios, translations and email authentication.</p>
         </div>
       </div>
     </section>
@@ -598,58 +620,63 @@
     <section id="experience">
       <div class="sec-head reveal">
         <div class="label">05 — Experience</div>
-        <h2>Where I've <em>built</em>.</h2>
+        <h2>From intern to <em>medior</em>.</h2>
       </div>
       <div class="xp">
         <article class="job reveal">
           <div class="when"><span class="mono">07/2026 — present</span>Remote</div>
           <div>
-            <h3><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a></h3>
-            <div class="role">Medior Shopify Developer</div>
+            <h3>Medior Shopify Developer</h3>
+            <div class="role"><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a> · Full-time</div>
             <span class="badge">Promoted · July 2026</span>
-            <p class="sum">ERP integrations, custom apps and checkout features for B2B and B2C stores, from technical planning to go-live and aftercare.</p>
+            <p class="sum">I now follow integrations through from the first plan to the weeks after launch.</p>
             <ul>
-              <li><b>Feestwinkel:</b> ProfitPlus integration for B2B, B2C and rental, through go-live and handover.</li>
-              <li><b>Dhondt (in progress):</b> Becosoft ERP connector with product, stock, collection and customer sync, order push and automatic order splitting across locations.</li>
-              <li><b>Vorwerk Benelux:</b> Navision order integration, checkout extensions, campaign features and ongoing support.</li>
-              <li><b>NOOS:</b> wishlist app launch, plus pricing engine fixes and releases.</li>
-              <li><b>Production support:</b> root-cause analysis, monitoring and client communication.</li>
+              <li><b>Planning:</b> review ERP APIs, map the data and write integration plans with estimates.</li>
+              <li><b>Building:</b> develop product, stock, customer and order syncs that handle errors, retries and rate limits.</li>
+              <li><b>Launching:</b> run end-to-end tests, prepare go-live and monitor the store afterwards.</li>
+              <li><b>Supporting:</b> trace production issues to their cause and explain fixes to clients and ERP partners.</li>
+              <li><b>Handing over:</b> write technical documentation and record walkthrough videos.</li>
             </ul>
+            <p class="clients"><b>Clients:</b> Feestwinkel, Dhondt, Vorwerk Benelux, NOOS and Molders. <a href="#projects">See the projects</a></p>
+            <div class="chips"><span class="chip">ERP integrations</span><span class="chip">GraphQL Admin API</span><span class="chip">Gadget.dev</span><span class="chip">Shopify B2B</span><span class="chip">Preact</span></div>
           </div>
         </article>
         <article class="job reveal">
           <div class="when"><span class="mono">07/2024 — 06/2026</span>Remote</div>
           <div>
-            <h3><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a></h3>
-            <div class="role">Junior Shopify Developer</div>
-            <p class="sum">Grew from theme and front-end work into custom Shopify apps, checkout extensions and ERP integrations.</p>
+            <h3>Junior Shopify Developer</h3>
+            <div class="role"><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a> · Full-time</div>
+            <p class="sum">I moved from front-end work into custom apps, checkout and ERP integrations.</p>
             <ul>
-              <li><b>Molders:</b> Midelco ERP integration for products, stock, customers and orders, through go-live.</li>
-              <li><b>Lannoo:</b> proforma invoices, preorders, free samples, a VAT discount Function and SALESmanago personalisation.</li>
-              <li><b>Advisor portal:</b> serial-number stock, QR-code checkout and validation for units already sold.</li>
-              <li><b>Vorwerk Benelux:</b> Navision connector improvements, order XML and a Gadget API upgrade.</li>
-              <li><b>NOOS:</b> first version of the wishlist app, with Klaviyo email alerts.</li>
-              <li><b>Joule:</b> responsive Bootstrap screens for a simulation flow and client portals.</li>
+              <li><b>Front end:</b> built responsive screens with Bootstrap and Tailwind CSS, and merged Horizon theme updates into a custom B2B theme.</li>
+              <li><b>Custom apps:</b> built app features in Gadget.dev, from proforma invoices to an advisor portal with QR checkout.</li>
+              <li><b>Checkout:</b> worked on UI extensions, checkout validation and a VAT discount Function.</li>
+              <li><b>Marketing tools:</b> connected SALESmanago and Klaviyo for recommendations, cart recovery and wishlist alerts.</li>
+              <li><b>ERP integrations:</b> improved the Navision connector for Vorwerk, then worked on the Midelco integration for Molders through go-live.</li>
             </ul>
+            <p class="clients"><b>Clients:</b> Molders, Lannoo, Vorwerk Benelux, NOOS, Joule and Yummygums. <a href="#projects">See the projects</a></p>
+            <div class="chips"><span class="chip">Liquid</span><span class="chip">JavaScript</span><span class="chip">React</span><span class="chip">Shopify Functions</span><span class="chip">Checkout UI Extensions</span><span class="chip">Shopify Flow</span></div>
           </div>
         </article>
         <article class="job reveal">
-          <div class="when"><span class="mono">09/2023 — 02/2024</span>Remote · Internship</div>
+          <div class="when"><span class="mono">09/2023 — 02/2024</span>Remote</div>
           <div>
-            <h3><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a></h3>
-            <div class="role">Shopify Theme Developer Intern</div>
+            <h3>Shopify Theme Developer Intern</h3>
+            <div class="role"><a href="https://deardigital.com/" target="_blank" rel="noopener">dear digital</a> · Internship</div>
+            <p class="sum">Where I learned how Shopify themes are built and what merchants need from them.</p>
             <ul>
-              <li>Developed responsive, user-friendly Shopify themes with a strong focus on performance, accessibility and ease of customization.</li>
-              <li>Helped build intuitive storefronts that simplified store management while supporting each brand's unique design and business requirements.</li>
+              <li>Developed responsive themes with a focus on performance, accessibility and easy customization.</li>
+              <li>Helped build storefront features around each brand's design and business needs.</li>
               <li>Worked with Shopify Partners and Gadget.dev. <a href="https://drive.google.com/file/d/1U4tbdpJu3dbIEkL05Mb5cAG9qWlw6EAQ/view?usp=sharing" target="_blank" rel="noopener" style="color:var(--accent)">View certificate ↗</a></li>
             </ul>
+            <div class="chips"><span class="chip">Liquid</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">JavaScript</span></div>
           </div>
         </article>
         <article class="job reveal">
           <div class="when"><span class="mono">2020 — 05/2024</span>Education</div>
           <div>
-            <h3><a href="https://vcet.edu.in/" target="_blank" rel="noopener">Vidyavardhini's College of Engineering and Technology</a></h3>
-            <div class="role">B.E. in Information Technology · 9.05 CGPA</div>
+            <h3>B.E. in Information Technology</h3>
+            <div class="role"><a href="https://vcet.edu.in/" target="_blank" rel="noopener">Vidyavardhini's College of Engineering and Technology</a> · 9.05 CGPA</div>
           </div>
         </article>
       </div>
@@ -667,7 +694,7 @@
         </div>
         <div class="skill-group">
           <div class="label">Apps &amp; APIs</div>
-          <div class="chips"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Gadget.dev</span><span class="chip">GraphQL Admin API</span><span class="chip">Storefront API</span><span class="chip">REST APIs</span><span class="chip">Webhooks</span><span class="chip">App proxies</span></div>
+          <div class="chips"><span class="chip">Node.js</span><span class="chip">TypeScript</span><span class="chip">Gadget.dev</span><span class="chip">GraphQL Admin API</span><span class="chip">Customer Account API</span><span class="chip">REST APIs</span><span class="chip">Webhooks</span><span class="chip">App proxies</span></div>
         </div>
         <div class="skill-group">
           <div class="label">Integrations</div>
@@ -675,7 +702,7 @@
         </div>
         <div class="skill-group">
           <div class="label">Frontend</div>
-          <div class="chips"><span class="chip">JavaScript (ES6+)</span><span class="chip">React</span><span class="chip">Preact</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">SCSS</span><span class="chip">Tailwind CSS</span><span class="chip">Core Web Vitals</span><span class="chip">Technical SEO</span></div>
+          <div class="chips"><span class="chip">JavaScript (ES6+)</span><span class="chip">React</span><span class="chip">Preact</span><span class="chip">HTML5</span><span class="chip">CSS3</span><span class="chip">Bootstrap</span><span class="chip">Tailwind CSS</span><span class="chip">Performance Optimization</span><span class="chip">Technical SEO</span></div>
         </div>
         <div class="skill-group">
           <div class="label">Tools</div>
@@ -765,6 +792,18 @@
 <a href="#top" class="to-top" aria-label="Back to top" data-goatcounter-click="back-to-top">↑</a>
 
 <script>
+  // Real screenshots: add e.g. images/feestwinkel.jpg to the repo, then list its name here.
+  // Names: feestwinkel, molders, vorwerk, advisor-portal, lannoo, noos, dhondt
+  const screenshots = [];
+  screenshots.forEach(name => {
+    const box = document.querySelector(`[data-shot="${name}"]`);
+    if (!box) return;
+    const img = new Image();
+    img.alt = `Screenshot of the ${name.replace('-', ' ')} project`;
+    img.onload = () => box.replaceChildren(img);
+    img.src = `images/${name}.jpg`;
+  });
+  if (screenshots.length) document.getElementById('shot-note').textContent = 'Drawn project visuals are illustrations, not screenshots of client systems.';
   document.getElementById('yr').textContent = new Date().getFullYear();
   const header = document.querySelector('header');
   const toTop = document.querySelector('.to-top');
